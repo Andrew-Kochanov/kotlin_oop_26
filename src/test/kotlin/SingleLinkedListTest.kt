@@ -1,4 +1,5 @@
 import org.example.SingleLinkedList
+import org.example.SingleLinkedList.Companion.singleLinkedListOf
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
@@ -6,6 +7,7 @@ import org.junit.jupiter.api.Test
 class SingleLinkedListTest {
 
     private lateinit var list: SingleLinkedList
+    private lateinit var list2: SingleLinkedList
 
     @BeforeEach
     fun setUp() {
@@ -25,12 +27,33 @@ class SingleLinkedListTest {
     }
 
     @Test
+    fun `add negative elements`() {
+        list.add(-1)
+        list.add(-2)
+        list.add(-3)
+
+        assertEquals(3, list.size)
+        for (i in list.withIndex()) {
+            assertEquals(-(i.index + 1), i.value)
+        }
+    }
+
+    @Test
     fun `addFirst works correctly`() {
         list.add(2)
         list.addFirst(1)
 
         assertEquals(1, list[0])
         assertEquals(2, list[1])
+    }
+
+    @Test
+    fun `addFirst negative elements works correctly`() {
+        list.add(-2)
+        list.addFirst(-11)
+
+        assertEquals(-11, list[0])
+        assertEquals(-2, list[1])
     }
 
     @Test
@@ -43,6 +66,11 @@ class SingleLinkedListTest {
         assertEquals(2, list.size)
         assertEquals(1, list[0])
         assertEquals(3, list[1])
+    }
+
+    @Test
+    fun `remove element from empty list`() {
+        assertEquals(false,(list.remove(2)) )
     }
 
     @Test
@@ -85,14 +113,28 @@ class SingleLinkedListTest {
         }
     }
 
+    @Test
+    fun `get throws exception in empty list`() {
+        assertThrows(IndexOutOfBoundsException::class.java) {
+            list[10000]
+        }
+    }
+
+    @Test
     fun `indexOf works`() {
         list.add(10)
         list.add(20)
         list.add(30)
 
-        assertEquals(2, list.indexOf(20))
+        assertEquals(1, list.indexOf(20))
     }
 
+    @Test
+    fun `indexOf works in empty list`() {
+        assertEquals(-1, list.indexOf(69))
+    }
+
+    @Test
     fun `set works`() {
         list.add(10)
         list.add(20)
@@ -100,5 +142,19 @@ class SingleLinkedListTest {
 
         list[2] = 5
         assertEquals(5, list[2])
+    }
+
+    @Test
+    fun `set works in empty list`() {
+        assertThrows(IndexOutOfBoundsException::class.java){
+            list[1] = 68
+        }
+    }
+
+    @Test
+    fun `create list with some elements`(){
+        list2 = singleLinkedListOf(2, 3)
+        assertEquals(2, list2[0])
+        assertEquals(3, list2[1])
     }
 }
